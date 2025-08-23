@@ -8,19 +8,33 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Allowed origins
+const allowedOrigins = [
+  "https://vaulto-code-internship.vercel.app",
+  "https://vaulto-code-internship-5v6jinwtg-abhisheks-projects-680a2fd9.vercel.app"
+];
+
 // Middleware
 app.use(cors({
-  origin: "https://vaulto-code-internship.vercel.app",
-  "https://vaulto-code-internship-5v6jinwtg-abhisheks-projects-680a2fd9.vercel.app",// allow only your portfolio site
-  methods: ["GET", "POST"], // allowed methods
-  allowedHeaders: ["Content-Type"], // allowed headers
+  origin: function (origin, callback) {
+    // allow requests with no origin (like mobile apps or curl)
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.indexOf(origin) === -1) {
+      const msg = `The CORS policy for this site does not allow access from the specified Origin: ${origin}`;
+      return callback(new Error(msg), false);
+    }
+    return callback(null, true);
+  },
+  methods: ["GET", "POST"],
+  allowedHeaders: ["Content-Type"],
 }));
+
 app.use(express.json());
-app.use(express.static("public")); // Serve frontend
+app.use(express.static("public")); // Serve frontend files
 
 // POST route to send email
 app.post("/contact", async (req, res) => {
-  const { name, email, description } = req.body; // match frontend
+  const { name, email, description } = req.body;
 
   if (!name || !email || !description) {
     return res.status(400).json({ success: false, error: "All fields are required" });
@@ -31,7 +45,7 @@ app.post("/contact", async (req, res) => {
       service: "gmail",
       auth: {
         user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS, // use App Password if 2FA
+        pass: process.env.EMAIL_PASS, // Use App Password if 2FA enabled
       },
     });
 
@@ -51,6 +65,3 @@ app.post("/contact", async (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
-
-
-
