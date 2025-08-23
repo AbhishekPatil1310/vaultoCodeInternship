@@ -437,7 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
     formStatus.style.color = "#333";
 
     try {
-      const res = await fetch("http://localhost:5000/contact", {
+      const res = await fetch("https://editkaro.onrender.com/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
