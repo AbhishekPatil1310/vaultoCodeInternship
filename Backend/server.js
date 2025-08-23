@@ -10,7 +10,7 @@ const PORT = process.env.PORT || 5000;
 
 // Allowed origins
 app.use(cors({
-  origin: "https://vaulto-code-internship-m1ig4uf8u-abhisheks-projects-680a2fd9.vercel.app/", // allow only your portfolio site
+  origin: "https://vaulto-code-internship-m1ig4uf8u-abhisheks-projects-680a2fd9.vercel.app", // allow only your portfolio site
   methods: ["GET", "POST"], // allowed methods
   allowedHeaders: ["Content-Type"], // allowed headers
 }));
@@ -51,5 +51,6 @@ app.post("/contact", async (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+
 
 
